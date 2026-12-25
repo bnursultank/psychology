@@ -826,7 +826,7 @@ const UI = {
     studied: 'Изучено',
     back: '← К списку',
     audioLbl: '🎧 Аудиоконспект (RU)',
-    audioMissing: 'Для прослушивания откройте версию из архива mgmt_psych_pwa_with_audio.zip (с папкой audio/).',
+    audioMissing: 'Для прослушивания проверьте, что файлы topic_01_ru.mp3 … topic_45_kz.mp3 лежат рядом с index.html.',
     markDone: 'Отметить изученным',
     markedDone: '✓ Изучено',
     thesis: 'Главный тезис',
@@ -857,7 +857,7 @@ const UI = {
     studied: 'Оқылды',
     back: '← Тізімге',
     audioLbl: '🎧 Аудиоконспект (KZ)',
-    audioMissing: 'Тыңдау үшін mgmt_psych_pwa_with_audio.zip архивіндегі нұсқаны ашыңыз (audio/ қалтасымен).',
+    audioMissing: 'Тыңдау үшін topic_01_ru.mp3 … topic_45_kz.mp3 файлдары index.html жанында орналасқанын тексеріңіз.',
     markDone: 'Оқылды деп белгілеу',
     markedDone: '✓ Оқылды',
     thesis: 'Негізгі тезис',
@@ -1085,7 +1085,7 @@ function renderReader() {
   const audioEl = document.getElementById('readerAudio');
   const audioHint = document.getElementById('audioHint');
   const padded = String(item.id).padStart(2, '0');
-  const targetSrc = `./audio/topic_${padded}_${state.lang}.mp3`;
+  const targetSrc = `./topic_${padded}_${state.lang}.mp3`;
   if (audioEl.getAttribute('data-src') !== targetSrc) {
     audioEl.pause();
     audioEl.src = targetSrc;
