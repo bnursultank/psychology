@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mgmt-psych-pwa-v3';
+const CACHE_NAME = 'mgmt-psych-pwa-v6';
 const APP_ASSETS = [
   './',
   './index.html',
