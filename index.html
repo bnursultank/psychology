@@ -380,6 +380,20 @@
 
 
 
+
+  .motivation-box {
+    margin: 18px 0 14px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+    text-align: center;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.5;
+  }
+
   .fact-box {
     background: var(--ok-soft);
     border: 1px solid var(--line);
@@ -836,6 +850,8 @@
           <summary id="lblExtra">Дополнительный полный конспект (Егенисова А.К.)</summary>
           <div class="extra-body" id="readerExtra"></div>
         </details>
+
+        <div class="motivation-box" id="readerMotivation"></div>
 
         <div class="bottom-nav">
           <button class="btn" id="prevBtn" type="button">← Предыдущий</button>
@@ -1334,6 +1350,44 @@ function renderVisualSVG(vid, lang) {
   return null;
 }
 
+
+const MOTIVATION = {
+  ru: [
+    'Давай, держись — ты уверенно идёшь к цели!',
+    'Отличный темп! Ещё один вопрос в копилку 💪',
+    'Ты молодец, не сдавайся — на экзамене всё вспомнится!',
+    'Шаг за шагом — и весь билет будет твой.',
+    'Спокойно, глубокий вдох — ты уже знаешь больше, чем кажется!',
+    'Классно справляешься! Маленький перерыв и дальше в бой.',
+    'Каждый прочитанный конспект — плюс к твоей уверенности.',
+    'Держись! Твой труд точно окупится на защите.',
+    'Супер! Ты реально хорошо готовишься — продолжай в том же духе.',
+    'Не торопись, главное — понять суть. У тебя всё получится!',
+    'Ещё чуть-чуть! Ты уже проделал огромную работу.',
+    'Крутой фокус! Пусть этот вопрос запомнится с первого раза.',
+    'Ты сильный — сложные вопросы тоже по плечу!',
+    'Дальше будет ещё легче. Держись, ты на правильном пути!'
+  ],
+  kz: [
+    'Жарайсың, берік бол — мақсатыңа сенімді келе жатырсың!',
+    'Керемет қарқын! Тағы бір сұрақты меңгердің 💪',
+    'Мойыма, бәрі қолыңнан келеді — емтиханда бәрі еске түседі!',
+    'Қадам-қадаммен барлық билетті игересің.',
+    'Сабыр сақта, терең тыныс ал — сен ойлағаныңнан әлдеқайда көп білесің!',
+    'Өте жақсы келе жатырсың! Аз демалып, алға қарай жалғастыр.',
+    'Оқыған әр конспект — сенің сенімділігіңе қосылған күш.',
+    'Берік бол! Еңбегің емтиханда міндетті түрде ақталады.',
+    'Тамаша! Дайындығың өте мықты — осы қарқыннан тайма.',
+    'Асықпа, ең бастысы — мағынасын түсіну. Бәрі сәтті болады!',
+    'Тағы сәл ғана! Сен үлкен жұмыс атқарып үлгердің.',
+    'Зейінің керемет! Бұл сұрақ бірден есіңде сақталсын.',
+    'Күрделі сұрақтар да саған қиын емес — өзіңе сен!',
+    'Әрі қарай тіпті оңай болады. Дұрыс бағытта келе жатырсың!'
+  ],
+  last_ru: 'Финиш! Все 45 вопросов пройдены — ты большой молодец, удачи на экзамене! 🎉',
+  last_kz: 'Мәре! Барлық 45 сұрақты өттің — жарайсың, емтиханда сәттілік! 🎉'
+};
+
 function openReader(id) {
   state.currentId = id;
   document.getElementById('listView').classList.add('hidden');
@@ -1408,6 +1462,16 @@ function renderReader() {
     document.getElementById('readerCaseSol').textContent = d.case.solution;
   } else {
     caseBox.classList.add('hidden');
+  }
+
+  const motBox = document.getElementById('readerMotivation');
+  if (motBox) {
+    if (item.id === QUESTIONS.length) {
+      motBox.textContent = state.lang === 'kz' ? MOTIVATION.last_kz : MOTIVATION.last_ru;
+    } else {
+      const pool = MOTIVATION[state.lang] || MOTIVATION.ru;
+      motBox.textContent = pool[(item.id - 1) % pool.length];
+    }
   }
 
   document.getElementById('lblPlan').textContent = t.plan;
@@ -1588,17 +1652,7 @@ document.getElementById('refDefs').onclick = () => {
 };
 document.getElementById('refSearch').oninput = e => { state.refQuery = e.target.value; renderRef(); };
 
-// Mobile swipe in reader
-let touchX = null;
-document.getElementById('readerCard').addEventListener('touchstart', e => {
-  touchX = e.changedTouches[0].screenX;
-}, { passive: true });
-document.getElementById('readerCard').addEventListener('touchend', e => {
-  if (touchX === null) return;
-  const dx = e.changedTouches[0].screenX - touchX;
-  touchX = null;
-  if (Math.abs(dx) > 70) stepTopic(dx < 0 ? 1 : -1);
-}, { passive: true });
+// Mobile swipe disabled so reading/scrolling never switches questions accidentally.
 
 function refreshAll() {
   updateHeader();
